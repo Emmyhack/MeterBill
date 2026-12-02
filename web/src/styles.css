@@ -7,7 +7,8 @@ main { max-width:1440px; margin:auto; padding:0 clamp(1rem,4vw,3rem) 4rem }.pane
 .export-shell { position:fixed; left:-100000px; top:0; width:1050px; pointer-events:none }.export-bill { width:1050px; min-height:1400px; padding:64px; color:#172126; background:#fff; font-family:Inter,Arial,sans-serif }.export-bill header { display:flex; justify-content:space-between; padding-bottom:28px; border-bottom:3px solid #155e75 }.export-bill h1 { font-size:32px; margin:5px 0 }.export-bill p { color:#56666c }.export-meta { text-align:right; display:flex; flex-direction:column; gap:7px }.export-bill table { border-collapse:collapse; width:100%; margin-top:30px; font-size:14px }.export-bill th,.export-bill td { border-bottom:1px solid #dce4e7; padding:13px 9px; text-align:right; font-variant-numeric:tabular-nums }.export-bill th:first-child,.export-bill td:first-child { text-align:left; max-width:210px; overflow-wrap:anywhere }.export-bill thead { background:#edf5f6 }.export-bill tfoot { background:#155e75; color:#fff }.export-note { padding:14px; background:#f4f7f8; color:#42545b!important; margin-top:18px }.export-bill footer { margin-top:28px; padding-top:18px; border-top:1px solid #dce4e7; color:#748187; font-size:12px }
 @media(max-width:900px) { .app-header { align-items:flex-start; flex-direction:column }.app-header nav { justify-content:flex-start }.form-grid,.charge-grid { grid-template-columns:1fr 1fr }.summary { grid-template-columns:1fr }.summary dl { grid-template-columns:1fr 1fr } }
 @media(max-width:600px) { .app-header nav .ghost { display:none }.panel { border-radius:10px }.form-grid,.charge-grid { grid-template-columns:1fr }.section-heading { align-items:flex-start }.readings { min-width:0 }.readings thead { display:none }.readings tbody { display:grid; gap:1rem }.readings tr { display:grid; grid-template-columns:1fr 1fr; border:1px solid var(--line); padding:.75rem; border-radius:9px }.readings td { display:block; border:0; padding:.35rem }.readings td::before { content:attr(data-label); display:block; color:var(--muted); font-size:.68rem; font-weight:700; text-transform:uppercase; margin-bottom:.2rem }.readings .row-actions { grid-column:1/-1 }.number { text-align:left }.summary dl { grid-template-columns:1fr 1fr }.actions { flex-direction:column }.actions div { width:100% }.actions button { flex:1 } }
-@media print { body>* { display:none!important }.export-shell { display:block!important; position:static; width:auto }.export-bill { width:100%; min-height:0; padding:20px } }
+.print-validation { display:none }
+@media print { .app-header, main { display:none!important }.print-validation { display:block }.export-shell { display:block!important; position:static; width:auto }.export-bill { width:100%; min-height:0; padding:20px } }
 @media(prefers-reduced-motion:reduce) { * { scroll-behavior:auto!important; transition:none!important; animation:none!important } }
 
 /* Phone-first refinements: keep the primary entry flow compact without hiding data. */
@@ -45,3 +46,12 @@ main { max-width:1440px; margin:auto; padding:0 clamp(1rem,4vw,3rem) 4rem }.pane
   .actions div { gap: .4rem; }
   .actions button { min-height: 44px; padding-inline: .55rem; }
 }
+
+.charge-units { margin: 12px 0; border: 1px solid var(--line); border-radius: 10px }
+.charge-units > div { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 8px }
+.charge-units label { display: flex; flex-direction: row; align-items: center; gap: 6px }
+.charge-units input { width: auto; min-height: 0 }
+.bill-history { padding: 0; list-style: none }
+.bill-history li { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; padding-block: 8px }
+.bill-history li small { display: block }
+.bill-history li button + button { margin-inline-start: 6px }
