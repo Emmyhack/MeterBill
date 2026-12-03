@@ -1,3 +1,4 @@
+import { Analytics } from '@vercel/analytics/react'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { BillDocument, Charge, ChargeMode } from './types'
 import { calculateBill } from './lib/calculations'
@@ -144,5 +145,5 @@ export default function App() {
       </li>)}
     </ul>}
   </section>
-  </main>{canShare ? <ExportBill document={document} result={result} exportRef={exportRef}/> : <p className="print-validation">Fix the validation errors before printing this bill.</p>}</>
+  </main>{canShare ? <ExportBill document={document} result={result} exportRef={exportRef}/> : <p className="print-validation">Fix the validation errors before printing this bill.</p>}<Analytics /></>
 }
