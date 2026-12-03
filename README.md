@@ -36,13 +36,17 @@ The browser binaries are an optional one-time download. The suite targets deskto
 
 ## Accounting and privacy
 
-Inputs remain decimal strings and are evaluated with `decimal.js`; money is converted to integer kobo using HALF_UP rounding. Each row's energy is rounded to kobo, then integer-kobo charges are added. Shared charges use largest-remainder allocation in stable row order, so allocations reconcile exactly. The default total is the sum of row values.
+Inputs remain decimal strings and are evaluated with `decimal.js`; money is converted to integer kobo using HALF_UP rounding. The bill-wide energy subtotal is rounded to kobo, then allocated to units by usage before integer-kobo charges are added. Energy and shared charges use largest-remainder allocation in stable row order, so allocations reconcile exactly. The default total is the sum of row values.
 
 The optional nearest-₦100 policy is applied last to each unit's energy-plus-extras amount. Its pre-rounding total and adjustment remain visible. Payments never change the billed grand total.
 
 For the supplied sample, exact decimal arithmetic gives `62.3 × 227.27 = 14,158.921`, displayed as ₦14,158.92. The specification's printed ₦14,159.921 figure is arithmetically ₦1 higher; the app preserves the stated tariff formula rather than introducing an unexplained charge.
 
-Drafts use versioned localStorage key `light-bill:draft:v1`; corrupt or unfamiliar versions are ignored. Clear Draft removes only that key. There are no analytics, databases, accounts, or external APIs.
+Edits are saved on this device using the versioned localStorage key `light-bill:draft:v1`; corrupt or unfamiliar versions are ignored. Clear Draft removes only that key. Vercel deployments can collect page-usage analytics when Web Analytics is enabled. The app uses no database or accounts.
+
+Start next month archives the current bill on this device and carries forward the unit names, current readings as previous readings, tariff, and rounding policy. Payments and extra charges start fresh. The next billing period follows a month and year such as November 2026 or 2026-11. For other period labels, the app proposes the month after the current calendar month and shows it before confirmation. Bill history has its own local storage key and lets you reopen or delete individual entries.
+
+Use the unit checkboxes on a charge to limit which units pay it. Include all units also includes units added later. Single-unit charges use the Target unit menu.
 
 ## Deploy without Docker
 
