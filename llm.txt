@@ -1,6 +1,6 @@
 # Light Bill Calculator
 Purpose: calculate shared electricity bills locally and export a clean PNG.
-Privacy: no authentication, backend calculation, analytics, or reading uploads.
+Privacy: no authentication, backend calculation, or reading uploads; imports are parsed on-device. Vercel deployments may record page-visit analytics, never bill data.
 Financial truth: web/src/lib/calculations.ts and allocations.ts.
 Rounding: HALF_UP to kobo per row; shared totals use deterministic largest remainder; optional nearest-₦100 is last.
 Host: Go net/http embeds web/dist and exposes GET /healthz.

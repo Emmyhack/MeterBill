@@ -42,7 +42,7 @@ The optional nearest-₦100 policy is applied last to each unit's energy-plus-ex
 
 For the supplied sample, exact decimal arithmetic gives `62.3 × 227.27 = 14,158.921`, displayed as ₦14,158.92. The specification's printed ₦14,159.921 figure is arithmetically ₦1 higher; the app preserves the stated tariff formula rather than introducing an unexplained charge.
 
-Edits are saved on this device using the versioned localStorage key `light-bill:draft:v1`; corrupt or unfamiliar versions are ignored. Clear Draft removes only that key. There are no analytics, databases, accounts, or external APIs.
+Edits are saved on this device using the versioned localStorage key `light-bill:draft:v1`; corrupt or unfamiliar versions are ignored. Clear Draft removes only that key. Vercel deployments can collect page-usage analytics when Web Analytics is enabled. The app uses no database or accounts.
 
 Start next month archives the current bill on this device and carries forward the unit names, current readings as previous readings, tariff, and rounding policy. Payments and extra charges start fresh. The next billing period follows a month and year such as November 2026 or 2026-11. For other period labels, the app proposes the month after the current calendar month and shows it before confirmation. Bill history has its own local storage key and lets you reopen or delete individual entries.
 
