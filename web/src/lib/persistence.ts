@@ -44,7 +44,7 @@ function hasUniqueIds(items: { id: string }[]) {
     && new Set(items.map(({ id }) => id)).size === items.length
 }
 
-function isDraft(value: unknown): value is BillDocument {
+export function isBillDocument(value: unknown): value is BillDocument {
   return isRecord(value) && value.version === 1
     && value.currency === 'NGN' && value.currencySymbol === '₦'
     && hasStrings(value, ['id', 'title', 'ratePerKwh', 'createdAt'])
@@ -64,7 +64,7 @@ export function saveDraft(document: BillDocument) {
 export function loadDraft(): BillDocument | null {
   try {
     const value: unknown = JSON.parse(localStorage.getItem(KEY) ?? 'null')
-    return isDraft(value) ? value : null
+    return isBillDocument(value) ? value : null
   } catch {
     return null
   }
@@ -79,7 +79,7 @@ const HISTORY_KEY = 'light-bill:history:v1'
 export function loadHistory(): BillDocument[] {
   try {
     const value: unknown = JSON.parse(localStorage.getItem(HISTORY_KEY) ?? '[]')
-    return Array.isArray(value) ? value.filter(isDraft) : []
+    return Array.isArray(value) ? value.filter(isBillDocument) : []
   } catch {
     return []
   }
