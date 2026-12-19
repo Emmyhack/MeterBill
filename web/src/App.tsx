@@ -6,6 +6,7 @@ import { emptyRow, makeId, newDocument, nextMonthDocument, sampleDocument } from
 import { archiveBill, clearDraft, deleteArchivedBill, loadDraft, loadHistory, saveDraft } from './lib/persistence'
 import { downloadPng, exportFilename } from './lib/exportPng'
 import { ExportBill } from './components/ExportBill'
+import { ImportPanel } from './components/ImportPanel'
 
 const modeNames: Record<ChargeMode, string> = { per_unit: 'Per unit', shared_equal: 'Shared equally', single_unit: 'Single unit', shared_consumption: 'By consumption' }
 const modeHelp: Record<ChargeMode, string> = { per_unit: 'The amount is added separately to every included unit.', shared_equal: 'One total amount is split equally across the included units.', single_unit: 'The whole amount is billed to one selected unit.', shared_consumption: 'One total is split in proportion to electricity used.' }
@@ -18,6 +19,7 @@ export default function App() {
   const [draftError, setDraftError] = useState('')
   const [theme, setTheme] = useState<'light'|'dark'>(() => matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
   const [exporting, setExporting] = useState(false)
+  const [showImport, setShowImport] = useState(false)
   const [notice, setNotice] = useState('Drafts stay only on this device.')
   const exportRef = useRef<HTMLDivElement>(null)
   const result = useMemo(() => calculateBill(document), [document])
@@ -101,8 +103,8 @@ export default function App() {
   const copySummary = async () => { if (!checkShare()) return; const text = `${document.title}\nTariff: ₦${document.ratePerKwh}/kWh\nUsage: ${result.totalConsumption} kWh\nTotal: ${formatMinor(result.grandTotalMinor)}\nOutstanding: ${formatMinor(result.balanceMinor)}`; try { await navigator.clipboard.writeText(text); setNotice('Summary copied.') } catch { setNotice('Could not copy the summary to the clipboard.') } }
   const duplicateLabels = new Set(document.rows.filter((row, index, rows) => row.label.trim() && rows.findIndex(other => other.label.trim().toLowerCase() === row.label.trim().toLowerCase()) !== index).map(row => row.label.toLowerCase()))
 
-  return <><header className="app-header"><div><p className="eyebrow">PRIVATE · ON-DEVICE</p><h1>Light Bill Calculator</h1><p>Accurate shared-meter bills, ready to send.</p></div><nav><button className="ghost" onClick={() => confirmReplace('new')}>New Bill</button><button onClick={startNextMonth}>Start next month</button><button className="ghost" onClick={() => confirmReplace('reset')}>Reset</button><button className="icon-button" aria-label="Toggle dark mode" onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')}>{theme === 'light' ? '◐' : '○'}</button><button className="primary" onClick={doExport} disabled={exporting}>{exporting ? 'Exporting…' : 'Export Image'}</button></nav></header>
-  <main><section className="panel settings"><div className="section-heading"><div><p className="step">01 · BILL SETTINGS</p><h2>Bill details</h2></div><button className="text-button" onClick={() => confirmReplace('sample')}>Load sample data</button></div><div className="form-grid">
+  return <><header className="app-header"><div><p className="eyebrow">PRIVATE · ON-DEVICE</p><h1>Light Bill Calculator</h1><p>Accurate shared-meter bills, ready to send.</p></div><nav><button className="ghost" onClick={() => confirmReplace('new')}>New Bill</button><button onClick={startNextMonth}>Start next month</button><button aria-expanded={showImport} onClick={() => setShowImport(open => !open)}>Import</button><button className="ghost" onClick={() => confirmReplace('reset')}>Reset</button><button className="icon-button" aria-label="Toggle dark mode" onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')}>{theme === 'light' ? '◐' : '○'}</button><button className="primary" onClick={doExport} disabled={exporting}>{exporting ? 'Exporting…' : 'Export Image'}</button></nav></header>
+  <main>{showImport && <ImportPanel document={document} onClose={() => setShowImport(false)} onApply={(next, message) => { openDocument(next); setNotice(message); setShowImport(false) }}/>}<section className="panel settings"><div className="section-heading"><div><p className="step">01 · BILL SETTINGS</p><h2>Bill details</h2></div><div><button className="text-button" onClick={() => setShowImport(true)}>Import text or file</button><button className="text-button" onClick={() => confirmReplace('sample')}>Load sample data</button></div></div><div className="form-grid">
     <label>Bill title<input value={document.title} maxLength={100} onChange={e => update({ title: e.target.value })}/></label>
     <label>Billing period<input value={document.billingPeriod} maxLength={50} placeholder="November 2026" onChange={e => update({ billingPeriod: e.target.value })}/></label>
     <label className="rate-field">Cost per Unit (₦/kWh)<input inputMode="decimal" value={document.ratePerKwh} maxLength={19} aria-invalid={result.errors.some(e => e.includes('Cost per unit'))} onChange={e => update({ ratePerKwh: e.target.value })}/><small>Positive number, up to 6 decimals.</small></label>
