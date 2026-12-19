@@ -46,6 +46,8 @@ Edits are saved on this device using the versioned localStorage key `light-bill:
 
 Start next month archives the current bill on this device and carries forward the unit names, current readings as previous readings, tariff, and rounding policy. Payments and extra charges start fresh. The next billing period follows a month and year such as November 2026 or 2026-11. For other period labels, the app proposes the month after the current calendar month and shows it before confirmation. Bill history has its own local storage key and lets you reopen or delete individual entries.
 
+Import fills a bill from pasted text or a `.txt`, `.csv`, `.tsv`, `.json` or Markdown file, parsed in the browser and never uploaded. It recognises one unit per line (`Shop 1: new 18.4, old 11.9, paid 1500`, `Shop 2 632.7 621.8`), tables with header rows such as Tenant/Previous/Current/Paid, lines for the rate, billing period and rounding, and extra charges (`Service charge 1000 per unit`, `Diesel 6000 by consumption`, `Repair 2500 for Shop 2`). A preview lists what will change and any lines it could not read. Fill current bill updates units with matching names and adds the rest; Replace bill keeps only the imported units. A complete bill JSON file opens as-is. Images and PDFs are not read; copy their text or save the sheet as CSV.
+
 Use the unit checkboxes on a charge to limit which units pay it. Include all units also includes units added later. Single-unit charges use the Target unit menu.
 
 ## Deploy without Docker
